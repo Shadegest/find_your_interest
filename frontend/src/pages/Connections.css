@@ -1,0 +1,179 @@
+/* ================= CONNECTIONS PAGE ================= */
+.connections-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Background (LIGHT MODE) */
+body {
+  background: linear-gradient(90deg, #f5f7fa, #e4e8f0);
+}
+
+/* Title */
+.connections-container h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+  background: linear-gradient(90deg, #fd297b, #ff5864);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Sections */
+.connections-section {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.connections-section h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #444;
+}
+
+/* List */
+.connections-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Card */
+.connection-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  margin-bottom: 0.8rem;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+}
+
+.connection-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.12);
+}
+
+/* Info */
+.connection-name {
+  font-weight: 600;
+  color: #222;
+  text-decoration: none;
+}
+
+.connection-name:hover {
+  color: #ff5864;
+}
+
+/* Actions */
+.connection-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Buttons */
+.connection-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Accept */
+.connection-btn.accept {
+  background: linear-gradient(90deg, #56ab2f, #a8e063);
+  color: #fff;
+}
+
+/* Reject */
+.connection-btn.reject {
+  background: #eee;
+  color: #555;
+}
+
+/* Empty */
+.empty-text {
+  text-align: center;
+  color: #000000;
+  padding: 1rem;
+}
+
+body.dark-mode .empty-text {
+  text-align: center;
+  color: #d3c7c7;
+  padding: 1rem;
+}
+
+/* Error */
+.error-text {
+  background: #ffe5e5;
+  color: #d8000c;
+  padding: 0.8rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* ===== CONNECTIONS DARK MODE ===== */
+body.dark-mode .connections-container {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+body.dark-mode .connections-section h2 {
+  color: #e5e7eb;
+}
+
+/* Cards */
+body.dark-mode .connection-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+/* Text */
+body.dark-mode .connection-name {
+  color: #e5e7eb;
+}
+
+body.dark-mode .connection-name:hover {
+  color: #93c5fd;
+}
+
+/* Empty / error text */
+body.dark-mode .empty-text,
+body.dark-mode .error-text {
+  color: #cbd5e1;
+}
+
+/* Buttons */
+body.dark-mode .connection-btn {
+  background: #334155;
+  color: #e5e7eb;
+  border: none;
+}
+
+/* Accept button */
+body.dark-mode .connection-btn.accept {
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+  color: white;
+}
+
+/* Reject button */
+body.dark-mode .connection-btn.reject {
+  background: #475569;
+}
+
+body.dark-mode .connection-btn.reject:hover {
+  background: #334155;
+}
+
+body.dark-mode .connection-btn.accept:hover {
+  box-shadow: 0 6px 15px rgba(34,197,94,0.5);
+}

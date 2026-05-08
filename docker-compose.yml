@@ -1,0 +1,57 @@
+#version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: backend-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: backend_user
+      POSTGRES_PASSWORD: backend_pass
+      POSTGRES_DB: backend_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - uploads_data:/app/static/uploads  # 👈 fix the path
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U backend_user -d backend_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    container_name: go-backend
+    restart: always
+    environment:
+      DATABASE_URL: postgres://backend_user:backend_pass@postgres:5432/backend_db?sslmode=disable
+      PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # volumes:
+    #   - ./backend:/app
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: react-frontend
+    restart: always
+    environment:
+      REACT_APP_API_URL: http://localhost:8080
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+    command: sh -c "npm install && npm start"
+
+volumes:
+  postgres_data:
+  uploads_data: 

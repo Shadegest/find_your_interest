@@ -1,0 +1,174 @@
+/* ================= CHAT PAGE ================= */
+.chats-container {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.chats-container h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  color: #f3f1f1;
+  background: linear-gradient(90deg, #fd297b, #ff5864);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================= CHAT LIST ================= */
+.chats-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+/* CHAT ITEM CARD */
+.chat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  background: #fff;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+  color: inherit;
+}
+
+.chat-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Chat info */
+.chat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-width: 80%;
+}
+
+.chat-info strong {
+  font-size: 1rem;
+  color: #222;
+}
+
+.chat-info p {
+  font-size: 0.9rem;
+  color: #555;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-info small {
+  font-size: 0.75rem;
+  color: #999;
+}
+
+/* Unread badge */
+.unread-badge {
+  background: #ff5864;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* ================= EMPTY STATE ================= */
+.chats-container p {
+  text-align: center;
+  color: #888;
+  font-size: 1rem;
+  padding: 1rem 0;
+}
+
+/* ================= DARK MODE ================= */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: linear-gradient(90deg, #afbad4, #657fa8);
+    color: #e5e7eb;
+  }
+
+  .chat-link {
+    background: #92aeda;
+    color: #e5e7eb;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .chat-link:hover {
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);
+  }
+
+  .chat-info strong {
+    color: #f1f5f9;
+  }
+
+  .chat-info p {
+    color: #cbd5f1;
+  }
+
+  .chat-info small {
+    color: #94a3b8;
+  }
+
+  .unread-badge {
+    background: #ff7a8a;
+    color: #fff;
+  }
+
+  .chats-container p {
+    color: #94a3b8;
+  }
+  .chat-header {
+  color: white;
+}
+}
+.chat-header {
+  color: black;
+}
+.dark-mode .chat-header {
+  color: white;
+}
+
+.date-separator {
+  text-align: center;
+  font-size: 14px;
+  color: #f5f0f0;
+  margin: 15px 0;
+  padding: 6px;
+  background-color: #211f97;
+  border-radius: 6px;
+}
+
+/*For combine same munite and user messages*/
+.message-group{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+}
+
+.message-bubble{
+  padding:10px 14px 10px 14px;
+  border-radius:15px;
+  max-width:70%;
+  font-size:14px;
+  line-height:1.4;
+  word-break:break-word;
+  white-space:pre-wrap;   /*  important for resize with texarea*/
+}
